@@ -1,0 +1,504 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Christmas Letter for Mukul ♡</title>
+
+    <link rel="stylesheet" href="{% static 'love/style.css' %}">
+</head>
+
+<body>
+
+<div class="snow-layer" id="snow-container"></div>
+
+<main class="page">
+
+    <div class="card">
+
+        <!-- Vintage Header -->
+        <header class="top-decor">
+            <span>❀</span>
+            <p>A LITTLE CHRISTMAS LOVE LETTER</p>
+            <span class="top-star">✧</span>
+        </header>
+
+        <div class="tiny-label">
+            DECEMBER • A SPECIAL DAY
+        </div>
+
+        <h1>
+            Merry Christmas,<br>
+            <span>Mukul!</span>
+        </h1>
+
+        <p class="subtitle">
+            A little vintage Christmas world<br>
+            made with love by Ayushka ♡
+        </p>
+
+        <!-- Christmas Decorations -->
+        <div class="holly-decoration">
+            ❧ ✦ ❧
+        </div>
+
+        <div class="christmas-tree">🎄</div>
+
+        <!-- Cute Cat Couple -->
+        <section class="couple-scene">
+
+            <!-- Mukul -->
+            <div class="cat-character boy">
+
+                <div class="cat-ears">
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="cat-head">
+                    <span class="cat-eye eye-left"></span>
+                    <span class="cat-eye eye-right"></span>
+                    <span class="cat-nose"></span>
+                    <span class="cat-mouth"></span>
+                    <span class="cat-whisker whisker-left"></span>
+                    <span class="cat-whisker whisker-right"></span>
+                    <span class="cat-blush blush-left"></span>
+                    <span class="cat-blush blush-right"></span>
+                </div>
+
+                <div class="cat-body blue-dress">
+                    <span class="neck-heart">♥</span>
+                </div>
+
+                <p class="character-name">Mukul ♡</p>
+
+            </div>
+
+            <div class="couple-heart">♡</div>
+
+            <!-- Ayushka -->
+            <div class="cat-character girl">
+
+                <div class="cat-ears">
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="cat-head">
+                    <span class="cat-eye eye-left"></span>
+                    <span class="cat-eye eye-right"></span>
+                    <span class="cat-nose"></span>
+                    <span class="cat-mouth"></span>
+                    <span class="cat-whisker whisker-left"></span>
+                    <span class="cat-whisker whisker-right"></span>
+                    <span class="cat-blush blush-left"></span>
+                    <span class="cat-blush blush-right"></span>
+                    <span class="hair-bow">🎀</span>
+                </div>
+
+                <div class="cat-body pink-dress">
+                    <span class="neck-heart">♥</span>
+                </div>
+
+                <p class="character-name">Ayushka ♡</p>
+
+            </div>
+
+        </section>
+
+        <div class="divider">
+            <span>✧</span> ❀ <span>✧</span>
+        </div>
+
+        <!-- Christmas Love Message -->
+        <section class="love-note">
+
+            <p>
+                "This Christmas, my favourite gift
+                is having you in my life."
+            </p>
+
+            <p>
+                Every little moment with you
+                makes my world more beautiful.
+            </p>
+
+        </section>
+
+        <!-- Background Music -->
+        <button class="music-button" id="musicButton">
+            ♫ Play Our Christmas Music
+        </button>
+
+        <audio id="christmasMusic" loop preload="auto">
+            <source src="{% static 'love/music.mp3' %}"
+                    type="audio/mpeg">
+        </audio>
+
+        <!-- Animated Christmas Gift -->
+        <section class="gift-section">
+
+            <div class="gift-box" id="giftBox">
+
+                <div class="gift-lid">
+                    <span class="gift-bow">🎀</span>
+                </div>
+
+                <div class="gift-body">
+                    <span class="gift-ribbon"></span>
+                </div>
+
+            </div>
+
+            <p class="gift-caption">
+                A little gift waiting just for you ♡
+            </p>
+
+            <button class="gift-button" id="giftButton">
+                Open Your Christmas Gift ♡
+            </button>
+
+            <!-- Secret Love Letter -->
+            <div class="gift-message" id="giftMessage">
+
+                <div class="letter-stamp">♡</div>
+
+                <p class="letter-small">
+                    TO MY FAVOURITE PERSON
+                </p>
+
+                <h2>Dear Mukul,</h2>
+
+                <p>
+                    If I could wrap my feelings
+                    in a Christmas present,
+                    it would be the biggest gift
+                    you have ever received.
+                </p>
+
+                <p>
+                    Thank you for making my days
+                    special and my world happier.
+                </p>
+
+                <p>
+                    You are my favourite person,
+                    my sweetest happiness
+                    and my favourite Christmas miracle.
+                </p>
+
+                <p class="letter-signature">
+                    Forever yours,<br>
+                    <strong>Ayushka ♥</strong>
+                </p>
+
+                <span class="letter-flower">❀</span>
+
+            </div>
+
+        </section>
+
+        <!-- Our Personal Photographs -->
+        <section class="memories">
+
+            <h2>Our Little Memories ♡</h2>
+
+            <p class="memory-subtitle">
+                Two hearts, one beautiful story.
+            </p>
+
+            <div class="photo-gallery">
+
+                <!-- Ayushka Photo -->
+                <div class="photo-frame">
+
+                    <div class="photo">
+                        <img
+                            src="{% static 'love/ayushka.jpg' %}"
+                            alt="Ayushka"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <p>My Girl — Ayushka ♡</p>
+
+                </div>
+
+                <!-- Mukul Photo -->
+                <div class="photo-frame second-photo">
+
+                    <div class="photo">
+                        <img
+                            src="{% static 'love/mukul.jpg' %}"
+                            alt="Mukul"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <p>My Favourite Boy — Mukul ♡</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Bottom Decorations -->
+        <div class="bottom-decoration">
+            ❀ · · · ♡ · · · ❀
+        </div>
+
+        <footer>
+            MADE WITH LOVE BY AYUSHKA ♡
+            <br>
+            <span>
+                OUR LITTLE CHRISTMAS STORY • EST. WITH LOVE
+            </span>
+        </footer>
+
+    </div>
+
+</main>
+
+<script>
+
+// =====================================
+// 1. BEAUTIFUL FALLING SNOW AND STARS
+// =====================================
+
+function createSnow() {
+
+    const container = document.getElementById("snow-container");
+
+    if (!container) return;
+
+    const snow = document.createElement("span");
+
+    snow.className = "snowflake";
+
+    const symbols = ["❄", "✧", "·", "✦", "♡"];
+
+    snow.innerText =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    snow.style.left = Math.random() * 100 + "vw";
+
+    snow.style.animationDuration =
+        (5 + Math.random() * 7) + "s";
+
+    snow.style.fontSize =
+        (10 + Math.random() * 15) + "px";
+
+    container.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 12000);
+}
+
+setInterval(createSnow, 450);
+
+
+// =====================================
+// 2. CHRISTMAS BACKGROUND MUSIC
+// =====================================
+
+const music = document.getElementById("christmasMusic");
+
+const musicButton = document.getElementById("musicButton");
+
+musicButton.addEventListener("click", async function() {
+
+    if (music.paused) {
+
+        try {
+
+            await music.play();
+
+            musicButton.innerText =
+                "♫ Pause Christmas Music";
+
+        } catch (error) {
+
+            musicButton.innerText =
+                "Music could not play! Check music.mp3";
+
+        }
+
+    } else {
+
+        music.pause();
+
+        musicButton.innerText =
+            "♫ Play Our Christmas Music";
+
+    }
+
+});
+
+
+// =====================================
+// 3. ANIMATED CHRISTMAS GIFT OPENING
+// =====================================
+
+const giftButton = document.getElementById("giftButton");
+
+const giftBox = document.getElementById("giftBox");
+
+const giftMessage = document.getElementById("giftMessage");
+
+
+giftButton.addEventListener("click", function() {
+
+    if (giftButton.disabled) return;
+
+    giftBox.classList.add("gift-open");
+
+    giftMessage.classList.add("show-letter");
+
+    giftButton.innerText =
+        "Your Christmas Gift is Opened ♡";
+
+    giftButton.disabled = true;
+
+    // Small celebration with hearts
+
+    for (let i = 0; i < 18; i++) {
+
+        setTimeout(() => {
+
+            const heart = document.createElement("span");
+
+            heart.innerText =
+                ["♡", "♥", "✧", "❀"][Math.floor(Math.random() * 4)];
+
+            heart.style.position = "fixed";
+
+            heart.style.left =
+                (35 + Math.random() * 30) + "vw";
+
+            heart.style.top =
+                (40 + Math.random() * 20) + "vh";
+
+            heart.style.fontSize =
+                (16 + Math.random() * 20) + "px";
+
+            heart.style.color = "#bd6679";
+
+            heart.style.pointerEvents = "none";
+
+            heart.style.zIndex = "999";
+
+            heart.style.transition =
+                "all 2s ease";
+
+            document.body.appendChild(heart);
+
+            requestAnimationFrame(() => {
+
+                heart.style.transform =
+                    "translateY(-100px) rotate(30deg)";
+
+                heart.style.opacity = "0";
+
+            });
+
+            setTimeout(() => heart.remove(), 2200);
+
+        }, i * 100);
+
+    }
+
+    setTimeout(() => {
+
+        giftMessage.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }, 400);
+
+});
+
+
+// =====================================
+// 4. PHOTO ERROR HANDLING
+// =====================================
+
+document.querySelectorAll(".photo img").forEach(img => {
+
+    img.addEventListener("error", function() {
+
+        this.style.display = "none";
+
+        this.parentElement.innerHTML =
+            '<span class="photo-placeholder">♡<br>Photo not found</span>';
+
+    });
+
+});
+
+/* GOLDEN SPARKLES + FLOATING PINK HEARTS */
+
+const sparkleGiftButton = document.getElementById("giftButton");
+const sparkleGiftBox = document.getElementById("giftBox");
+
+if (sparkleGiftButton && sparkleGiftBox) {
+
+    sparkleGiftButton.addEventListener("click", function () {
+
+        const rect = sparkleGiftBox.getBoundingClientRect();
+
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        const decorations = [
+            "♡", "♥", "✧", "✦", "✨", "♥",
+            "♡", "✧", "❀", "💗"
+        ];
+
+        for (let i = 0; i < 32; i++) {
+
+            const particle = document.createElement("span");
+
+            particle.className = "gift-particle";
+
+            particle.innerText =
+                decorations[Math.floor(Math.random() * decorations.length)];
+
+            particle.style.left =
+                (centerX + (Math.random() - 0.5) * 180) + "px";
+
+            particle.style.top =
+                (centerY + (Math.random() - 0.5) * 50) + "px";
+
+            particle.style.fontSize =
+                (14 + Math.random() * 17) + "px";
+
+            particle.style.color =
+                Math.random() > 0.5 ? "#d5ad62" : "#df8297";
+
+            particle.style.setProperty(
+                "--drift",
+                (Math.random() - 0.5) * 160 + "px"
+            );
+
+            particle.style.animationDelay =
+                (Math.random() * 0.4) + "s";
+
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 2500);
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

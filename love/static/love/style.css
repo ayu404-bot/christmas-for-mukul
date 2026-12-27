@@ -1,0 +1,1392 @@
+
+/* =================================
+   VINTAGE JAPANESE CHRISTMAS DIARY
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --paper: #f7f0e3;
+    --cream: #eee2cf;
+    --pink: #d99a9b;
+    --rose: #b85d67;
+    --dark-rose: #864b50;
+    --sage: #82947a;
+    --green: #526b59;
+    --gold: #c4a16e;
+    --ink: #725b4f;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(#ffffff80 1px, transparent 1px),
+        #e8e0d1;
+    background-size: 35px 35px;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+    padding: 35px 15px;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.snow-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: white;
+    animation: snowfall linear forwards;
+    text-shadow: 0 0 5px #d4c7b6;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MAIN CARD */
+
+.page {
+    width: 100%;
+    max-width: 780px;
+    margin: auto;
+}
+
+.card {
+    position: relative;
+    text-align: center;
+    padding: 65px 35px 35px;
+    background:
+        radial-gradient(#c4a16e12 0.7px, transparent 0.7px),
+        var(--paper);
+    background-size: 9px 9px;
+    border: 12px solid transparent;
+    border-image:
+        repeating-linear-gradient(
+            45deg,
+            #bd5e67 0px,
+            #bd5e67 9px,
+            #f9eee0 9px,
+            #f9eee0 18px
+        ) 12;
+    outline: 2px solid #c8aa7b;
+    outline-offset: -22px;
+    box-shadow: 0 15px 45px #735e4930;
+    overflow: hidden;
+}
+
+/* INNER FRAME */
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #d8bba0;
+    pointer-events: none;
+}
+
+/* HEADER */
+
+.top-decor {
+    color: var(--sage);
+    margin-bottom: 25px;
+}
+
+.top-decor > span:first-child {
+    font-size: 58px;
+    display: block;
+    animation: flowerMove 4s ease-in-out infinite;
+}
+
+.top-decor p {
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 10px;
+}
+
+.top-star {
+    position: absolute;
+    right: 55px;
+    top: 45px;
+    font-size: 30px;
+    color: var(--gold);
+}
+
+.tiny-label {
+    color: #a78b77;
+    letter-spacing: 3px;
+    font-size: 10px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-weight: normal;
+    color: var(--rose);
+    font-size: clamp(34px, 6vw, 55px);
+    line-height: 1.25;
+    text-shadow: 1px 2px #ead0c5;
+}
+
+h1 span {
+    font-style: italic;
+}
+
+.subtitle {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #8e7b6d;
+    line-height: 1.8;
+}
+
+.holly-decoration {
+    margin: 20px;
+    font-size: 32px;
+    color: var(--sage);
+}
+
+/* CAT COUPLE */
+
+.couple-scene {
+    min-height: 290px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin: 15px auto 25px;
+}
+
+.cat-character {
+    width: 175px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.girl {
+    animation-delay: 1.2s;
+}
+
+/* EARS */
+
+.cat-ears {
+    position: relative;
+    width: 130px;
+    height: 35px;
+    margin-bottom: -12px;
+    z-index: 1;
+}
+
+.cat-ears span {
+    position: absolute;
+    width: 43px;
+    height: 48px;
+    top: 0;
+    background: #fffdf5;
+    border: 3px solid #49433e;
+    border-radius: 65% 30% 20% 20%;
+}
+
+.cat-ears span:first-child {
+    left: 5px;
+    transform: rotate(-27deg);
+}
+
+.cat-ears span:last-child {
+    right: 5px;
+    transform: rotate(27deg) scaleX(-1);
+}
+
+/* CAT FACE */
+
+.cat-head {
+    position: relative;
+    width: 140px;
+    height: 120px;
+    background: #fffdf5;
+    border: 3px solid #49433e;
+    border-radius: 48% 48% 46% 46%;
+    z-index: 2;
+    box-shadow: 0 4px 0 #e2d5c5;
+}
+
+.cat-eye {
+    position: absolute;
+    top: 48px;
+    width: 9px;
+    height: 13px;
+    background: #393530;
+    border-radius: 50%;
+}
+
+.eye-left {
+    left: 38px;
+}
+
+.eye-right {
+    right: 38px;
+}
+
+.cat-nose {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 9px;
+    height: 7px;
+    background: #d28c80;
+    border-radius: 50%;
+}
+
+.cat-mouth {
+    position: absolute;
+    top: 77px;
+    left: 50%;
+    width: 13px;
+    height: 7px;
+    transform: translateX(-50%);
+    border-bottom: 1.5px solid #49433e;
+    border-radius: 50%;
+}
+
+.cat-whisker {
+    position: absolute;
+    top: 73px;
+    width: 20px;
+    height: 1px;
+    background: #77706a;
+}
+
+.whisker-left {
+    left: -12px;
+    transform: rotate(12deg);
+}
+
+.whisker-right {
+    right: -12px;
+    transform: rotate(-12deg);
+}
+
+.cat-blush {
+    position: absolute;
+    top: 76px;
+    width: 15px;
+    height: 7px;
+    background: #e8b1a9;
+    border-radius: 50%;
+    opacity: 0.65;
+}
+
+.blush-left {
+    left: 15px;
+}
+
+.blush-right {
+    right: 15px;
+}
+
+/* GIRL BOW */
+
+.hair-bow {
+    position: absolute;
+    top: -18px;
+    right: -15px;
+    font-size: 34px;
+    transform: rotate(15deg);
+}
+
+/* CAT CLOTHES */
+
+.cat-body {
+    position: relative;
+    width: 105px;
+    height: 85px;
+    margin-top: -3px;
+    border: 3px solid #49433e;
+    border-radius: 24px 24px 12px 12px;
+    z-index: 3;
+}
+
+.blue-dress {
+    background: #b5d1d1;
+}
+
+.pink-dress {
+    background: #d88e91;
+}
+
+.neck-heart {
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff5e9;
+    font-size: 23px;
+}
+
+.character-name {
+    margin-top: 12px;
+    color: var(--dark-rose);
+    font-size: 13px;
+    font-style: italic;
+}
+
+.couple-heart {
+    color: #c87881;
+    font-size: 38px;
+    animation: heartbeat 1.5s infinite;
+}
+
+/* DECORATIVE DIVIDER */
+
+.divider {
+    margin: 30px auto;
+    color: var(--sage);
+    font-size: 25px;
+    letter-spacing: 10px;
+}
+
+/* LOVE MESSAGE */
+
+.love-note {
+    max-width: 490px;
+    margin: 25px auto;
+    color: #795d57;
+    font-size: 18px;
+    line-height: 2;
+    font-style: italic;
+}
+
+.love-note p {
+    margin-bottom: 12px;
+}
+
+/* MUSIC */
+
+.music-button {
+    margin: 20px auto;
+    background: var(--sage);
+    color: white;
+    border: 1px solid #fff;
+    border-radius: 30px;
+    padding: 13px 25px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px #82947a40;
+}
+
+/* GIFT */
+
+.gift-section {
+    margin: 35px auto;
+}
+
+.gift-box {
+    width: 75px;
+    height: 65px;
+    margin: 15px auto;
+    position: relative;
+    transition: 0.6s;
+}
+
+.gift-body {
+    position: absolute;
+    bottom: 0;
+    width: 75px;
+    height: 48px;
+    background: #d9a65f;
+    border: 2px solid #b98248;
+}
+
+.gift-ribbon {
+    position: absolute;
+    height: 48px;
+    width: 13px;
+    background: #b95162;
+    left: 29px;
+}
+
+.gift-lid {
+    position: absolute;
+    width: 85px;
+    height: 15px;
+    background: #cf6f78;
+    top: 4px;
+    left: -5px;
+    z-index: 2;
+    border-radius: 4px;
+    border: 1px solid #a94e5a;
+    transform-origin: left bottom;
+}
+
+.gift-bow {
+    position: absolute;
+    left: 22px;
+    top: -23px;
+    font-size: 30px;
+}
+
+.gift-open .gift-lid {
+    transform: rotate(-35deg) translateY(-15px);
+}
+
+.gift-open {
+    transform: translateY(-12px) scale(1.1);
+}
+
+.gift-caption {
+    font-size: 12px;
+    color: #a58b79;
+    font-style: italic;
+}
+
+.gift-button {
+    margin-top: 18px;
+    background: var(--rose);
+    color: white;
+    padding: 13px 30px;
+    border: 2px solid #f8e8d7;
+    border-radius: 30px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    font-size: 15px;
+    box-shadow: 0 5px 12px #b85d6730;
+    transition: 0.3s;
+}
+
+.gift-button:hover {
+    background: #974b55;
+    transform: translateY(-3px);
+}
+
+.gift-button:disabled {
+    cursor: default;
+}
+
+/* LETTER */
+
+.gift-message {
+    display: none;
+    position: relative;
+    max-width: 470px;
+    margin: 30px auto;
+    padding: 35px 25px;
+    background:
+        radial-gradient(#b68d6b18 1px, transparent 1px),
+        #f3e3d7;
+    background-size: 12px 12px;
+    border: 1px dashed #bb7779;
+    box-shadow: 0 5px 15px #765b4930;
+    color: #805b54;
+    font-size: 16px;
+    line-height: 2;
+}
+
+.gift-message.show-letter {
+    display: block;
+    animation: letterReveal 1s ease both;
+}
+
+.letter-stamp {
+    font-size: 34px;
+    color: var(--rose);
+    margin-bottom: 10px;
+}
+
+.letter-small {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #a17d68;
+}
+
+.gift-message h2 {
+    color: var(--rose);
+    font-weight: normal;
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.letter-signature {
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.letter-signature strong {
+    color: var(--rose);
+}
+
+.letter-flower {
+    font-size: 28px;
+    color: var(--sage);
+}
+
+/* PHOTOGRAPH MEMORY SECTION */
+
+.memories {
+    margin: 55px auto 25px;
+}
+
+.memories h2 {
+    color: var(--rose);
+    font-size: 27px;
+    font-weight: normal;
+    font-style: italic;
+}
+
+.memory-subtitle {
+    margin: 10px 0 30px;
+    font-size: 13px;
+    color: #9d8777;
+}
+
+.photo-gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.photo-frame {
+    width: 155px;
+    padding: 9px 9px 18px;
+    background: #fffdf7;
+    box-shadow: 0 5px 12px #795b4930;
+    border: 1px solid #e1d0bd;
+    transform: rotate(-5deg);
+    transition: 0.4s;
+}
+
+.second-photo {
+    transform: rotate(5deg);
+}
+
+.photo-frame:hover {
+    transform: rotate(0deg) translateY(-8px);
+}
+
+.photo {
+    width: 100%;
+    height: 155px;
+    background: #efd9d9;
+    overflow: hidden;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-frame p {
+    font-size: 11px;
+    color: #916e68;
+    margin-top: 12px;
+    font-style: italic;
+}
+
+/* FOOTER */
+
+.bottom-decoration {
+    margin: 40px 0 20px;
+    color: var(--sage);
+    font-size: 22px;
+}
+
+footer {
+    color: #9c8979;
+    font-size: 10px;
+    letter-spacing: 3px;
+    line-height: 2.5;
+}
+
+footer span {
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* ANIMATIONS */
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes flowerMove {
+    0%, 100% {
+        transform: rotate(-8deg);
+    }
+    50% {
+        transform: rotate(8deg);
+    }
+}
+
+@keyframes letterReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 550px) {
+
+    body {
+        padding: 12px 8px;
+    }
+
+    .card {
+        padding: 45px 13px 25px;
+        border-width: 9px;
+        outline-offset: -16px;
+    }
+
+    .card::before {
+        inset: 9px;
+    }
+
+    .top-star {
+        right: 25px;
+        top: 30px;
+    }
+
+    .couple-scene {
+        gap: 4px;
+        min-height: 245px;
+    }
+
+    .cat-character {
+        width: 130px;
+        transform: scale(0.85);
+    }
+
+    .girl {
+        animation: floating 3s ease-in-out infinite;
+        animation-delay: 1.2s;
+    }
+
+    .couple-heart {
+        font-size: 27px;
+    }
+
+    .love-note {
+        font-size: 15px;
+    }
+
+    .photo-gallery {
+        gap: 15px;
+    }
+
+    .photo-frame {
+        width: 130px;
+    }
+
+    .photo {
+        height: 130px;
+    }
+
+    .gift-message {
+        padding: 25px 15px;
+    }
+
+    .gift-message h2 {
+        font-size: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ===== EXTRA CUTE VINTAGE CAT COUPLE ===== */
+
+.couple-scene {
+    gap: 32px;
+    min-height: 280px;
+    margin: 35px auto;
+}
+
+.character {
+    width: 170px;
+    animation: cuteFloat 3s ease-in-out infinite;
+}
+
+.cat-ears {
+    width: 125px;
+    height: 30px;
+    margin-bottom: -5px;
+    z-index: 1;
+}
+
+.cat-ears::before,
+.cat-ears::after {
+    width: 37px;
+    height: 42px;
+    border: 2.5px solid #45403c;
+    border-radius: 18px 18px 5px 5px;
+    background: #fffdf8;
+}
+
+.cat-face {
+    width: 138px;
+    height: 125px;
+    border: 2.5px solid #45403c;
+    border-radius: 48% 48% 46% 46%;
+    background: #fffdf8;
+    box-shadow: 0 4px 0 #eadfd4;
+    position: relative;
+}
+
+/* Cute rosy cheeks */
+.cat-face::before,
+.cat-face::after {
+    content: "";
+    position: absolute;
+    top: 77px;
+    width: 23px;
+    height: 12px;
+    border-radius: 50%;
+    background: #f4b7b6;
+    opacity: 0.75;
+}
+
+.cat-face::before {
+    left: 12px;
+}
+
+.cat-face::after {
+    right: 12px;
+}
+
+/* Little eyes */
+.eye {
+    top: 49px;
+    width: 9px;
+    height: 13px;
+    background: #383431;
+}
+
+.left-eye {
+    left: 34px;
+}
+
+.right-eye {
+    right: 34px;
+}
+
+/* Tiny pink nose and smile */
+.nose {
+    top: 72px;
+    width: 10px;
+    height: 7px;
+    background: #e99b91;
+    border: none;
+}
+
+.nose::after {
+    content: "⌣";
+    position: absolute;
+    top: 3px;
+    left: -2px;
+    font-size: 13px;
+    color: #51413c;
+}
+
+/* Softer body */
+.cat-body {
+    width: 105px;
+    height: 95px;
+    border: 2.5px solid #45403c;
+    border-radius: 22px 22px 13px 13px;
+    margin-top: -3px;
+}
+
+.blue-outfit {
+    background: #b6dce2;
+}
+
+.red-outfit {
+    background: #e98c98;
+}
+
+/* Girl's ribbon */
+.bow {
+    right: -20px;
+    top: -22px;
+    font-size: 36px;
+    transform: rotate(10deg);
+}
+
+/* Little romantic heart */
+.heart {
+    color: #e58c9a;
+    font-size: 39px;
+}
+
+/* Floating animation */
+@keyframes cuteFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-1deg);
+    }
+    50% {
+        transform: translateY(-9px) rotate(1deg);
+    }
+}
+
+/* Mobile */
+@media(max-width: 550px) {
+    .couple-scene {
+        gap: 5px;
+        transform: scale(0.9);
+    }
+
+    .character {
+        width: 140px;
+    }
+}
+
+/* ===== FLUFFY VINTAGE JAPANESE KITTENS ===== */
+
+.couple-scene {
+    gap: 35px;
+    min-height: 300px;
+    margin: 35px auto;
+}
+
+.character {
+    width: 175px;
+    animation: kittenFloat 3.5s ease-in-out infinite;
+}
+
+.girl {
+    animation-delay: 1.2s;
+}
+
+/* Fluffy little ears */
+.cat-ears {
+    width: 145px;
+    height: 32px;
+    margin-bottom: -4px;
+}
+
+.cat-ears::before,
+.cat-ears::after {
+    width: 40px;
+    height: 43px;
+    background: #fffdf7;
+    border: 2.5px solid #49413d;
+    border-radius: 18px 24px 5px 5px;
+}
+
+/* Soft fluffy round face */
+.cat-face {
+    width: 150px;
+    height: 137px;
+    border: 2.5px solid #49413d;
+    border-radius: 47% 47% 45% 45%;
+    background:
+        radial-gradient(ellipse at 50% 35%,
+        #ffffff 0%, #fffdf8 75%, #f8eee4 100%);
+    box-shadow:
+        0 3px 0 #eadfd4,
+        3px 3px 0 #f2e8dd;
+}
+
+/* Rosy cheeks */
+.cat-face::before,
+.cat-face::after {
+    top: 78px;
+    width: 25px;
+    height: 14px;
+    background: #f1a9b1;
+    border-radius: 50%;
+    opacity: 0.7;
+    filter: blur(1px);
+}
+
+/* Sweet little eyes */
+.eye {
+    top: 52px;
+    width: 9px;
+    height: 14px;
+    background: #393330;
+    border-radius: 50%;
+}
+
+.left-eye {
+    left: 36px;
+}
+
+.right-eye {
+    right: 36px;
+}
+
+/* Tiny nose */
+.nose {
+    top: 77px;
+    width: 10px;
+    height: 7px;
+    background: #e8a18e;
+    border: none;
+}
+
+/* Whiskers */
+.whiskers::before,
+.whiskers::after {
+    top: 75px;
+    font-size: 18px;
+    color: #82736d;
+}
+
+/* Cute little outfits */
+.cat-body {
+    width: 112px;
+    height: 100px;
+    border: 2.5px solid #49413d;
+    border-radius: 24px 24px 15px 15px;
+    margin-top: -3px;
+}
+
+.blue-outfit {
+    background: #b5dce2;
+}
+
+.red-outfit {
+    background: #e995a0;
+}
+
+/* Tiny paws */
+.cat-body::before,
+.cat-body::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    width: 25px;
+    height: 15px;
+    background: #fff6ec;
+    border: 2px solid #49413d;
+    border-radius: 50%;
+}
+
+.cat-body::before {
+    left: 12px;
+}
+
+.cat-body::after {
+    right: 12px;
+}
+
+/* Pink bow for Ayushka */
+.bow {
+    right: -23px;
+    top: -23px;
+    font-size: 37px;
+    transform: rotate(12deg);
+}
+
+/* Cute romantic heart */
+.heart {
+    color: #df8795;
+    font-size: 42px;
+    animation: tinyHeartbeat 1.5s infinite;
+}
+
+/* Gentle floating */
+@keyframes kittenFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes tinyHeartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* Mobile adjustment */
+@media(max-width: 550px) {
+    .couple-scene {
+        gap: 5px;
+        transform: scale(.88);
+    }
+
+    .character {
+        width: 145px;
+    }
+}
+
+/* VINTAGE SVG KITTEN COUPLE */
+
+.vintage-couple {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    min-height: auto;
+    margin: 35px auto;
+}
+
+.kitten-art {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    overflow: visible;
+    animation: vintageFloat 4s ease-in-out infinite;
+}
+
+.kitten-names {
+    width: 72%;
+    max-width: 310px;
+    display: flex;
+    justify-content: space-between;
+    color: #99736d;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+@keyframes vintageFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@media(max-width: 550px) {
+    .kitten-art {
+        max-width: 360px;
+    }
+
+    .kitten-names {
+        width: 78%;
+        font-size: 11px;
+    }
+}
+.photo-gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 30px auto;
+}
+
+.photo-frame {
+    width: 190px;
+    padding: 10px;
+    background: #fffaf0;
+    border: 1px solid #c9a99a;
+    box-shadow: 2px 4px 10px #8b756533;
+    transform: rotate(-3deg);
+}
+
+.photo-frame:nth-child(2) {
+    transform: rotate(3deg);
+}
+
+.photo {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    background: #f2dce0;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-frame p {
+    font-family: Georgia, serif;
+    color: #a65d70;
+    font-size: 13px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+@media (max-width: 450px) {
+    .photo-gallery {
+        gap: 15px;
+    }
+
+    .photo-frame {
+        width: 145px;
+    }
+
+    .photo {
+        height: 145px;
+    }
+}
+
+/* =========================================
+   FINAL VINTAGE CHRISTMAS ENHANCEMENTS
+========================================= */
+
+/* 1. WIDER DESKTOP CHRISTMAS CARD */
+
+.page {
+    width: min(92vw, 760px);
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.card {
+    width: 100%;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 2. TWINKLING GOLDEN STARS */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+
+    background-image:
+        radial-gradient(#d5b879 1px, transparent 1.5px),
+        radial-gradient(#ffffff 1px, transparent 1.5px),
+        radial-gradient(#d5b879 1px, transparent 1.5px);
+
+    background-size: 95px 95px, 135px 135px, 180px 180px;
+    background-position: 10px 20px, 45px 70px, 90px 30px;
+
+    animation: starTwinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes starTwinkle {
+    0% { opacity: 0.25; }
+    50% { opacity: 0.8; }
+    100% { opacity: 0.4; }
+}
+
+/* 3. CUTER EXPRESSIVE CAT COUPLE */
+
+.cat-character {
+    transition: transform 0.4s ease;
+}
+
+.cat-character:hover {
+    transform: translateY(-7px) rotate(-2deg);
+}
+
+.cat-head {
+    transition: transform 0.4s ease;
+}
+
+.cat-character:hover .cat-head {
+    transform: rotate(4deg);
+}
+
+.cat-eye {
+    transform-origin: center;
+    animation: cuteBlink 5s infinite;
+}
+
+@keyframes cuteBlink {
+    0%, 45%, 48%, 100% {
+        transform: scaleY(1);
+    }
+    46%, 47% {
+        transform: scaleY(0.12);
+    }
+}
+
+.cat-blush {
+    animation: blushGlow 3s ease-in-out infinite;
+}
+
+@keyframes blushGlow {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.9);
+    }
+    50% {
+        opacity: 0.9;
+        transform: scale(1.15);
+    }
+}
+
+.cat-head {
+    filter: drop-shadow(0 3px 2px #b8a68a35);
+}
+
+.couple-heart {
+    animation: heartFloat 2s ease-in-out infinite;
+}
+
+@keyframes heartFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-8px) scale(1.12);
+    }
+}
+
+/* 4. VINTAGE PHOTO DECORATIONS */
+
+.photo-gallery {
+    position: relative;
+}
+
+.photo-frame {
+    position: relative;
+    overflow: visible;
+    transition: transform 0.35s ease;
+}
+
+.photo-frame:first-child::before {
+    content: "✧";
+    position: absolute;
+    top: -17px;
+    left: -12px;
+    color: #bd9b60;
+    font-size: 23px;
+    z-index: 5;
+}
+
+.photo-frame:first-child::after {
+    content: "♡";
+    position: absolute;
+    right: -13px;
+    bottom: 20px;
+    color: #d77b87;
+    font-size: 22px;
+    z-index: 5;
+}
+
+.photo-frame.second-photo::before {
+    content: "❀";
+    position: absolute;
+    top: -17px;
+    right: -12px;
+    color: #8b9e7b;
+    font-size: 22px;
+    z-index: 5;
+}
+
+.photo-frame.second-photo::after {
+    content: "✦";
+    position: absolute;
+    bottom: 15px;
+    left: -13px;
+    color: #bd9b60;
+    font-size: 20px;
+    z-index: 5;
+}
+
+.photo-frame:hover {
+    transform: translateY(-6px) rotate(-2deg);
+}
+
+/* 5. GOLDEN SPARKLES AND PINK HEARTS */
+
+.gift-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    animation: giftParticleFloat 1.8s ease-out forwards;
+}
+
+@keyframes giftParticleFloat {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--drift), -145px)
+                   scale(1.4) rotate(180deg);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    .page {
+        width: 96%;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .photo-frame:first-child::before,
+    .photo-frame.second-photo::before {
+        font-size: 18px;
+    }
+}
+
+/* Respect reduced motion settings */
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    .cat-eye,
+    .cat-blush,
+    .couple-heart {
+        animation: none !important;
+    }
+}
